@@ -1,33 +1,33 @@
 {
   "env": "prod",
-  "version": "0.0.10",
-  "build_number": 112,
-  "published_at": "2026-12-12T22:24:08Z",
-  "release_notes": "HR-TV 正式版本 v0.0.10",
+  "version": "0.0.11",
+  "build_number": 113,
+  "published_at": "2026-12-12T23:28:16Z",
+  "release_notes": "HR-TV 正式版本 v0.0.11",
   "assets": {
     "android_arm64": {
-      "filename": "hr-tv-v0.0.10-android-arm64.apk",
-      "size": 33943056,
-      "sha256": "27326c6a5a0f67b6e2cceb0523388212d7b28af4553ca064e82d88b17e61a02c",
-      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.10/hr-tv-v0.0.10-android-arm64.apk"
+      "filename": "hr-tv-v0.0.11-android-arm64.apk",
+      "size": 34008912,
+      "sha256": "cdd642ea2edc47418d5af21c48e01e2f7e33dce9df34c878ebe96fbe1983615b",
+      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.11/hr-tv-v0.0.11-android-arm64.apk"
     },
     "android_arm32": {
-      "filename": "hr-tv-v0.0.10-android-arm32.apk",
-      "size": 31140848,
-      "sha256": "82e2bb75def7412737d84c3470c368fe3f8ee40c41d9eef0cce0a225e48b176d",
-      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.10/hr-tv-v0.0.10-android-arm32.apk"
+      "filename": "hr-tv-v0.0.11-android-arm32.apk",
+      "size": 31190324,
+      "sha256": "79a3f38a5f6b5d4ad474e47e8c49535bae32f13ff0aa1a32c956e992c44d4580",
+      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.11/hr-tv-v0.0.11-android-arm32.apk"
     },
     "windows_x64": {
-      "filename": "hr-tv-v0.0.10-windows-x64.zip",
-      "size": 34167973,
-      "sha256": "dd5666d2489fc42e67663d8c094ea43cba454d6227516c29348370cc0cda7b5d",
-      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.10/hr-tv-v0.0.10-windows-x64.zip"
+      "filename": "hr-tv-v0.0.11-windows-x64.zip",
+      "size": 34193897,
+      "sha256": "add9382595927a9e3a9086f1dc24f1230dd95f6b7f300c4ea331213631500b6e",
+      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.11/hr-tv-v0.0.11-windows-x64.zip"
     },
     "macos_universal": {
-      "filename": "hr-tv-v0.0.10-macos-universal.zip",
-      "size": 38183589,
-      "sha256": "2e86b6032a0f4cd8bfed85dfcf1b1fb1aad4177c8e94ddf9782be7d6ccea3410",
-      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.10/hr-tv-v0.0.10-macos-universal.zip"
+      "filename": "hr-tv-v0.0.11-macos-universal.zip",
+      "size": 38248767,
+      "sha256": "1a198a1cb6b4e3fd7d6b2114bbb270655c8f184236020bd079c62e5f6c9771ed",
+      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.11/hr-tv-v0.0.11-macos-universal.zip"
     }
   }
 }
