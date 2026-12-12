@@ -191,7 +191,7 @@ jobs:
     name: Build macOS Universal (arm64 + x86_64)
     needs: prepare
     if: ${{ needs.prepare.outputs.build_macos == 'true' }}
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout private source
         uses: actions/checkout@v4
