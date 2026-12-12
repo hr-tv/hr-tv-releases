@@ -1,8 +1,33 @@
 {
   "env": "prod",
-  "version": "0.0.0",
-  "build_number": 0,
-  "published_at": "2026-12-13T00:00:00Z",
-  "release_notes": "HR-TV 初始版本占位清单（首次触发 Release Prod 工作流后将自动写入真实安装包地址与 SHA-256）",
-  "assets": {}
+  "version": "0.0.1",
+  "build_number": 103,
+  "published_at": "2026-12-12T18:31:46Z",
+  "release_notes": "HR-TV 正式版本 v0.0.1",
+  "assets": {
+    "android_arm64": {
+      "filename": "hr-tv-v0.0.1-android-arm64.apk",
+      "size": 33087732,
+      "sha256": "57b12fbd13094888327551f48ae43ac68b4f883a6575c705cf74716547a4bb6c",
+      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.1/hr-tv-v0.0.1-android-arm64.apk"
+    },
+    "android_arm32": {
+      "filename": "hr-tv-v0.0.1-android-arm32.apk",
+      "size": 30285524,
+      "sha256": "52639db4d490d889dc1cb4888068f59653082668ead0b202b548c16a80a7099b",
+      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.1/hr-tv-v0.0.1-android-arm32.apk"
+    },
+    "windows_x64": {
+      "filename": "hr-tv-v0.0.1-windows-x64.zip",
+      "size": 34158054,
+      "sha256": "a74f8c81eb21ae57f11970b57187c0d05f53b8dda39f3fe153423d7aff9a423a",
+      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.1/hr-tv-v0.0.1-windows-x64.zip"
+    },
+    "macos_universal": {
+      "filename": "hr-tv-v0.0.1-macos-universal.zip",
+      "size": 37870793,
+      "sha256": "e27013a6a1aca4358716539776c9b51de7e115559636abee76ff9e405270bf23",
+      "url": "https://github.com/hr-tv/hr-tv-releases/releases/download/v0.0.1/hr-tv-v0.0.1-macos-universal.zip"
+    }
+  }
 }
