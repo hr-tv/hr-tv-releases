@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "发布 Tag（例如 v1.0.1）"
+        description: "发布 Tag（例如 v0.0.1）"
         required: true
         type: string
       client_ref:
@@ -31,7 +31,6 @@ permissions:
   actions: write
 
 env:
-  FLUTTER_VERSION: "3.44.0"
   SOURCE_REPO: "hr-tv/hr-tv"
   APP_ENV: "prod"
 
@@ -87,17 +86,29 @@ jobs:
           path: src
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
 
-      - name: Setup Flutter
+      - name: Setup Flutter (with SDK cache)
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
+      - name: Cache Pub & Gradle (dependencies + build-cache)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.gradle/build-cache
+            src/android/.gradle
+          key: android-build-v1-${{ hashFiles('src/pubspec.yaml', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/app/build.gradle.kts') }}
+          restore-keys: |
+            android-build-v1-
 
       - name: Restore Android unified keystore
         shell: bash
@@ -115,9 +126,11 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GRADLE_OPTS: "-Dorg.gradle.caching=true -Dorg.gradle.parallel=true -Dorg.gradle.daemon=false"
         run: |
           flutter pub get
           flutter build apk --release --split-per-abi \
+            --android-skip-build-dependency-validation \
             --build-name="${{ needs.prepare.outputs.app_version }}" \
             --build-number="${{ needs.prepare.outputs.build_number }}" \
             --dart-define="APP_ENV=prod" \
@@ -154,11 +167,28 @@ jobs:
           token: ${{ secrets.SOURCE_READ_TOKEN }}
           path: src
 
-      - name: Setup Flutter
+      - name: Ensure unzip is available for Flutter SDK setup
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip -y --no-progress
+          }
+
+      - name: Setup Flutter (with SDK cache)
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
+      - name: Cache Pub & Windows CMake media_kit deps
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~\AppData\Local\Pub\Cache
+            src\build\windows\x64\_deps
+          key: windows-build-v1-${{ hashFiles('src/pubspec.yaml', 'src/windows/CMakeLists.txt') }}
+          restore-keys: |
+            windows-build-v1-
 
       - name: Build Windows Release (APP_ENV=prod)
         working-directory: src
@@ -201,20 +231,22 @@ jobs:
           token: ${{ secrets.SOURCE_READ_TOKEN }}
           path: src
 
-      - name: Setup Flutter
+      - name: Setup Flutter (with SDK cache)
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
-      - name: Cache CocoaPods
+      - name: Cache Pub & CocoaPods
         uses: actions/cache@v4
         with:
           path: |
-            src/macos/Pods
+            ~/.pub-cache
             ~/Library/Caches/CocoaPods
-          key: pods-${{ hashFiles('src/macos/Podfile.lock') }}
-          restore-keys: pods-
+            src/macos/Pods
+          key: macos-build-v1-${{ hashFiles('src/pubspec.yaml', 'src/macos/Podfile', 'src/macos/Podfile.lock') }}
+          restore-keys: |
+            macos-build-v1-
 
       - name: Build macOS Universal Release (APP_ENV=prod)
         working-directory: src
