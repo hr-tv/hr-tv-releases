@@ -1,7 +1,7 @@
 {
   "env": "prod",
-  "version": "1.0.0",
-  "build_number": 1,
+  "version": "0.0.0",
+  "build_number": 0,
   "published_at": "2026-12-13T00:00:00Z",
   "release_notes": "HR-TV 初始版本占位清单（首次触发 Release Prod 工作流后将自动写入真实安装包地址与 SHA-256）",
   "assets": {}
