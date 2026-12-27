@@ -283,6 +283,14 @@ jobs:
       - name: Checkout public release repo
         uses: actions/checkout@v4
 
+      - name: Checkout private source (README & docs)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ needs.prepare.outputs.client_ref }}
+          token: ${{ secrets.SOURCE_READ_TOKEN }}
+          path: src-docs
+
       - name: Download all build artifacts
         uses: actions/download-artifact@v4
         with:
@@ -354,11 +362,24 @@ jobs:
           print(out.read_text(encoding="utf-8"))
           PY
 
-      - name: Commit & push prod/latest.json
+      - name: Sync README & docs from source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp src-docs/README.md README.md
+          if [ -f src-docs/README_EN.md ]; then
+            cp src-docs/README_EN.md README_EN.md
+          fi
+          rm -rf docs
+          if [ -d src-docs/docs ]; then
+            cp -R src-docs/docs docs
+          fi
+
+      - name: Commit & push prod/latest.json, README & docs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add prod/latest.json
+          git add -A README.md README_EN.md docs prod/latest.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(prod): update latest.json to ${{ needs.prepare.outputs.release_tag }}"
             git push origin main
